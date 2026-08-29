@@ -87,6 +87,9 @@ public class Cogs_and_clouds_extras {
         if (MayorsTrophyItem.isWearingTrophy(event.getEntity())) {
             event.setDisplayname(event.getUsername().copy().withStyle(ChatFormatting.GOLD));
         }
+        if (EngineersTrophyItem.isWearingTrophy(event.getEntity())) {
+            event.setDisplayname(event.getUsername().copy().withStyle(ChatFormatting.DARK_PURPLE));
+        }
 
     }
 

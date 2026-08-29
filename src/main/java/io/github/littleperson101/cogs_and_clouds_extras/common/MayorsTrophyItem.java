@@ -42,13 +42,13 @@ public class MayorsTrophyItem extends Item implements ICurioItem {
 
     }
 
-
     public Rarity getRarity(ItemStack stack) {
         return Rarity.EPIC;
     }
     public List<Component> getSlotsTooltip(List<Component> tooltips, Item.TooltipContext context, ItemStack stack) {
         return List.of(Component.literal("Slot: ").withStyle(ChatFormatting.GOLD).append(Component.translatable("curios.identifier.mayors_trophy").withStyle(ChatFormatting.YELLOW)));
     }
+
 
     public static boolean isWearingTrophy(LivingEntity entity) {
         return (Boolean)CuriosApi.getCuriosInventory(entity).flatMap((handler) -> handler.findCurio("mayors_trophy", 0)).map((slotResult) -> slotResult.stack().is((Item)Cogs_and_clouds_extras.MAYORS_TROPHY.get())).orElse(false);
