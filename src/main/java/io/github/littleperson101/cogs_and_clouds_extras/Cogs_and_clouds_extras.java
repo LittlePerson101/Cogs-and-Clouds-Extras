@@ -1,5 +1,6 @@
 package io.github.littleperson101.cogs_and_clouds_extras;
 
+import io.github.littleperson101.cogs_and_clouds_extras.common.ChefsTrophyItem;
 import io.github.littleperson101.cogs_and_clouds_extras.common.MayorsTrophyItem;
 import io.github.littleperson101.cogs_and_clouds_extras.common.EngineersTrophyItem;
 import net.minecraft.ChatFormatting;
@@ -41,6 +42,9 @@ public class Cogs_and_clouds_extras {
     public static final DeferredItem<EngineersTrophyItem> ENGINEERS_TROPHY = ITEMS.register("engineers_trophy",
             () -> new EngineersTrophyItem(new Item.Properties().stacksTo(1))
     );
+    public static final DeferredItem<Item> CHEFS_TROPHY = ITEMS.register("chefs_trophy",
+            () -> new ChefsTrophyItem(new Item.Properties().stacksTo(1)));
+
     private static final ResourceLocation RANGE_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("cogs_and_clouds_extras", "engineers_trophy_range");
 
     public Cogs_and_clouds_extras(IEventBus modEventBus) {
@@ -53,6 +57,7 @@ public class Cogs_and_clouds_extras {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept((ItemLike) MAYORS_TROPHY.get());
             event.accept((ItemLike) ENGINEERS_TROPHY.get());
+            event.accept((ItemLike) CHEFS_TROPHY.get());
         }
     }
 
@@ -90,6 +95,9 @@ public class Cogs_and_clouds_extras {
         if (EngineersTrophyItem.isWearingTrophy(event.getEntity())) {
             event.setDisplayname(event.getUsername().copy().withStyle(ChatFormatting.DARK_PURPLE));
         }
+        if (ChefsTrophyItem.isWearingMedal(event.getEntity())){
+            event.setDisplayname(event.getUsername().copy().withStyle(ChatFormatting.DARK_GREEN));
+        }
 
     }
 
@@ -99,6 +107,15 @@ public class Cogs_and_clouds_extras {
             event.setDisplayName(Component.literal(event.getEntity().getGameProfile().getName()).withStyle(ChatFormatting.GOLD));
         }
 
+    }
+
+    @SubscribeEvent
+    public void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Pre event) {
+        net.minecraft.world.entity.player.Player player = event.getEntity();
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            if (ChefsTrophyItem.isWearingMedal(serverPlayer)) {
+            }
+        }
     }
 
     public static void applyGoldTeam(Player player) {

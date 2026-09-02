@@ -27,5 +27,6 @@ public final class CogsAndCloudsClient {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> CuriosRendererRegistry.register((Item)Cogs_and_clouds_extras.MAYORS_TROPHY.get(), MayorsMedalRenderer::new));
         CuriosRendererRegistry.register(Cogs_and_clouds_extras.ENGINEERS_TROPHY.get(), MayorsMedalRenderer::new);
+        CuriosRendererRegistry.register(Cogs_and_clouds_extras.CHEFS_TROPHY.get(), MayorsMedalRenderer::new);
     }
 }

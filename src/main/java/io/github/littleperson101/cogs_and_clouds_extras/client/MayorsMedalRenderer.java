@@ -1,11 +1,14 @@
 package io.github.littleperson101.cogs_and_clouds_extras.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -18,9 +21,9 @@ public class MayorsMedalRenderer implements ICurioRenderer {
             ItemStack stack,
             SlotContext slotContext,
             PoseStack matrixStack,
-            RenderLayerParent<T, M> renderModel,
-            MultiBufferSource buffer,
-            int packedLight,
+            RenderLayerParent<T, M> renderLayerParent,
+            MultiBufferSource renderTypeBuffer,
+            int light,
             float limbSwing,
             float limbSwingAmount,
             float partialTicks,
@@ -30,29 +33,28 @@ public class MayorsMedalRenderer implements ICurioRenderer {
 
         matrixStack.pushPose();
 
-        ICurioRenderer.translateIfSneaking(matrixStack, slotContext.entity());
-        ICurioRenderer.followBodyRotations(slotContext.entity(), (HumanoidModel<LivingEntity>) renderModel.getModel());
+        LivingEntity entity = slotContext.entity();
+        ICurioRenderer.translateIfSneaking(matrixStack, entity);
+        ICurioRenderer.followBodyRotations(entity, (HumanoidModel<LivingEntity>) renderLayerParent.getModel());
 
-        matrixStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(180.0F));
+        // Check if a chestplate is equipped to push the medal forward and prevent clipping
+        boolean hasChestplate = !entity.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
+        float zOffset = hasChestplate ? -0.22F : -0.15F;
 
-        // Check if the entity is wearing any item in the chest armor slot
-        boolean hasChestplate = !slotContext.entity().getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty();
+        // Position on the chest/neck area
+        matrixStack.translate(0.0F, 0.25F, zOffset);
+        matrixStack.scale(0.5F, 0.5F, 0.5F);
+        matrixStack.mulPose(Axis.XP.rotationDegrees(180.0F));
 
-        // Dynamically adjust the forward depth (Z-axis) based on whether a chestplate is present
-        float zOffset = hasChestplate ? 0.2F : 0.15F;
-
-        matrixStack.translate(0.0F, -0.35F, zOffset);
-        matrixStack.scale(0.75F, 0.75F, 0.75F);
-
-        net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(
+        Minecraft.getInstance().getItemRenderer().renderStatic(
                 stack,
                 ItemDisplayContext.FIXED,
-                packedLight,
-                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
+                light,
+                OverlayTexture.NO_OVERLAY,
                 matrixStack,
-                buffer,
-                slotContext.entity().level(),
-                0
+                renderTypeBuffer,
+                entity.level(),
+                entity.getId()
         );
 
         matrixStack.popPose();

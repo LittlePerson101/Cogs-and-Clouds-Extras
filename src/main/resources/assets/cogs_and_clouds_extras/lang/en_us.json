@@ -4,5 +4,8 @@
   "curios.modifiers.mayors_trophy": "When Equipped:",
   "item.cogs_and_clouds_extras.engineers_trophy": "Engineer's Medal",
   "curios.modifiers.engineers_trophy": "When Equipped:",
-  "curios.identifier.medal": "Medal"
+  "curios.identifier.medal": "Medal",
+  "item.cogs_and_clouds_extras.chefs_trophy": "Chef's Medal",
+  "tooltip.cogs_and_clouds_extras.chefs_medal": "Grants continuous Saturation when worn."
 }
+

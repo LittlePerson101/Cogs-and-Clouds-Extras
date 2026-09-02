@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "cogs_and_clouds_extras:item/chefs_trophy"
+  }
+}
